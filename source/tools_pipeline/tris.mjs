@@ -1,0 +1,3 @@
+import { NodeIO } from "/opt/npm-tools/node_modules/@gltf-transform/core/dist/index.js"; import { ALL_EXTENSIONS } from "/opt/npm-tools/node_modules/@gltf-transform/extensions/dist/index.js";
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);for(const f of process.argv.slice(2)){const d=await io.read(f);let t=0;for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives()){const i=p.getIndices();t+=(i?i.getCount():p.getAttribute("POSITION").getCount())/3;}
+const tex=d.getRoot().listTextures().map(x=>x.getSize()?.join("x")+":"+x.getMimeType());console.log(f,"tris",t,"anims",d.getRoot().listAnimations().length,"skins",d.getRoot().listSkins().length,tex.join(","));}
